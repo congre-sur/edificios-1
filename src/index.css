@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-blue: #1D3A63;
+  --color-signal-orange: #F97A1F;
+  --color-status-green: #059669;
+  --color-status-red: #dc2626;
+  --color-slate-muted: #64748b;
+  --color-slate-subtle: #94a3b8;
+
+  --color-light-primary: #1D3A63;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #ECF0FF;
+  --color-light-on-primary-container: #001B3C;
+  --color-light-accent: #C25800;
+  --color-light-on-accent: #060606;
+  --color-light-accent-container: #FFEDE5;
+  --color-light-on-accent-container: #532200;
+  --color-light-success: #006C4A;
+  --color-light-on-success: #FFFFFF;
+  --color-light-success-container: #F4FFF6;
+  --color-light-on-success-container: #003825;
+  --color-light-error: #BF0715;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFEDEA;
+  --color-light-on-error-container: #690005;
+  --color-light-surface: #F8FAFC;
+  --color-light-on-surface: #0B1C30;
+  --color-light-surface-card: #FFFFFF;
+  --color-light-on-surface-card: #0B1C30;
+  --color-light-surface-muted: #EEF0FA;
+  --color-light-on-surface-muted: #43474E;
+  --color-light-outline: #CBD5E1;
+  --color-light-outline-strong: #94A3B8;
+
+  --color-dark-primary: #ACC7F9;
+  --color-dark-on-primary: #001B3C;
+  --color-dark-primary-container: #113059;
+  --color-dark-on-primary-container: #ECF0FF;
+  --color-dark-accent: #FF8D45;
+  --color-dark-on-accent: #331200;
+  --color-dark-accent-container: #532200;
+  --color-dark-on-accent-container: #FFDBC9;
+  --color-dark-success: #49BF8F;
+  --color-dark-on-success: #002114;
+  --color-dark-success-container: #003825;
+  --color-dark-on-success-container: #BEFFDC;
+  --color-dark-error: #FF897E;
+  --color-dark-on-error: #410002;
+  --color-dark-error-container: #690005;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-surface: #0B1524;
+  --color-dark-on-surface: #EEF0FA;
+  --color-dark-surface-card: #132136;
+  --color-dark-on-surface-card: #EEF0FA;
+  --color-dark-surface-muted: #1D2E47;
+  --color-dark-on-surface-muted: #9CACC5;
+  --color-dark-outline: #2B405E;
+  --color-dark-outline-strong: #505F76;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 16px;
+  --spacing-touch-min: 44px;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+
+  --text-display-md: 34px;
+  --text-display-md--line-height: 40px;
+  --text-display-md--font-weight: 700;
+
+  --text-display-md-mobile: 24px;
+  --text-display-md-mobile--line-height: 30px;
+  --text-display-md-mobile--font-weight: 700;
+
+  --text-headline-lg: 20px;
+  --text-headline-lg--line-height: 26px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 17px;
+  --text-headline-md--line-height: 22px;
+  --text-headline-md--font-weight: 700;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 600;
+
+  --text-section-label: 11px;
+  --text-section-label--line-height: 16px;
+  --text-section-label--letter-spacing: 0.6px;
+  --text-section-label--font-weight: 700;
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+}

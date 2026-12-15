@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Predicar — Portero Visual</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bc192cae1892283e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1D3A63',
+        'signal-orange': '#F97A1F',
+        'status-green': '#059669',
+        'status-red': '#dc2626',
+        'slate-muted': '#64748b',
+        'slate-subtle': '#94a3b8',
+        'light-primary': '#1D3A63',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF0FF',
+        'light-on-primary-container': '#001B3C',
+        'light-accent': '#C25800',
+        'light-on-accent': '#060606',
+        'light-accent-container': '#FFEDE5',
+        'light-on-accent-container': '#532200',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#F4FFF6',
+        'light-on-success-container': '#003825',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-surface': '#F8FAFC',
+        'light-on-surface': '#0B1C30',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0B1C30',
+        'light-surface-muted': '#EEF0FA',
+        'light-on-surface-muted': '#43474E',
+        'light-outline': '#CBD5E1',
+        'light-outline-strong': '#94A3B8',
+        'dark-primary': '#ACC7F9',
+        'dark-on-primary': '#001B3C',
+        'dark-primary-container': '#113059',
+        'dark-on-primary-container': '#ECF0FF',
+        'dark-accent': '#FF8D45',
+        'dark-on-accent': '#331200',
+        'dark-accent-container': '#532200',
+        'dark-on-accent-container': '#FFDBC9',
+        'dark-success': '#49BF8F',
+        'dark-on-success': '#002114',
+        'dark-success-container': '#003825',
+        'dark-on-success-container': '#BEFFDC',
+        'dark-error': '#FF897E',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#690005',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#0B1524',
+        'dark-on-surface': '#EEF0FA',
+        'dark-surface-card': '#132136',
+        'dark-on-surface-card': '#EEF0FA',
+        'dark-surface-muted': '#1D2E47',
+        'dark-on-surface-muted': '#9CACC5',
+        'dark-outline': '#2B405E',
+        'dark-outline-strong': '#505F76',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'touch-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'section-label': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>
+    (function () {
+      try {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mq.matches) document.documentElement.classList.add('dark');
+        mq.addEventListener('change', function (e) {
+          document.documentElement.classList.toggle('dark', e.matches);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { overscroll-behavior-y: none; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col pb-24">
+
+    <!-- a) Encabezado con dirección del edificio, nombre del portero y número de ronda -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a href="../edificios/Edificios.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver al edificio" class="min-h-touch-min min-w-[44px] p-gutter-sm rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline select-none inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface select-none truncate" data-design-text-token="headline-lg">Av. Belgrano 412</h1>
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted select-none" data-design-text-token="body-md">Portero Principal · Ronda #3</p>
+        </div>
+      </div>
+      <div class="px-gutter-sm py-gutter-xs rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-md tabular-nums shrink-0 select-none inline-flex items-center gap-gutter-xs" title="Registros pendientes offline">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
+        <span data-design-text-token="label-md" id="offline-count">1</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- b) Barra de progreso de la ronda -->
+      <section aria-label="Progreso de la ronda" class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between font-label text-label-md tabular-nums">
+          <span class="text-light-on-surface-muted dark:text-dark-on-surface-muted select-none" data-design-text-token="label-md">Progreso de la ronda</span>
+          <span class="text-light-primary dark:text-dark-primary select-none" id="round-progress-text" data-design-text-token="label-md">6 / 10 contactados</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-muted dark:bg-dark-surface-muted overflow-hidden">
+          <div id="round-progress-bar" class="h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter" style="width: 60%;"></div>
+        </div>
+      </section>
+
+      <!-- c) Sección "Portero del edificio": réplica visual fiel -->
+      <section aria-label="Portero del edificio" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">PORTERO DEL EDIFICIO</span>
+          <span class="font-body text-body-md text-slate-muted select-none tabular-nums" data-design-text-token="body-md">3 cols · 4 filas</span>
+        </div>
+
+        <!-- Caja con scroll propio para porteros altos -->
+        <div class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-xl p-gutter-md shadow-sm max-h-80 overflow-y-auto">
+          <div id="intercom-grid" class="grid grid-cols-3 gap-gutter-sm">
+            <!-- Renderizado por JS manteniendo grilla exacta -->
+          </div>
+        </div>
+
+        <!-- Leyenda compacta debajo del portero -->
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs px-gutter-xs select-none">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-sm border-2 border-signal-orange inline-block"></span>
+            <span class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Recomendado</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-sm border-2 border-brand-blue inline-block"></span>
+            <span class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Elegido</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-signal-orange inline-block"></span>
+            <span class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Alta</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-blue inline-block"></span>
+            <span class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Media</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-subtle inline-block"></span>
+            <span class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Baja</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- d) Indicador del siguiente timbre -->
+      <div class="bg-light-accent-container dark:bg-dark-accent-container border border-signal-orange rounded-md px-gutter-lg py-gutter-md flex items-center gap-gutter-sm select-none">
+        <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent shrink-0" aria-hidden="true">notifications_active</span>
+        <span id="next-bell-indicator" class="font-label text-label-md text-light-on-accent-container dark:text-dark-on-accent-container tabular-nums" data-design-text-token="label-md">Siguiente timbre: Dpto 3 · Fila 2 · Columna 3</span>
+      </div>
+
+      <!-- e) Tarjeta del departamento actual -->
+      <article id="current-bell-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface-card dark:text-dark-on-surface-card border border-light-outline dark:border-dark-outline rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">DEPARTAMENTO ACTUAL</span>
+            <h2 id="card-title" class="font-display text-display-md-mobile text-light-on-surface dark:text-dark-on-surface select-none" data-design-text-token="display-md-mobile">Dpto 3</h2>
+            <p id="card-subtitle" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums select-none" data-design-text-token="body-md">Piso 2 · Fila 2 · Columna 3</p>
+          </div>
+          <span id="card-priority-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-md shrink-0 select-none" data-design-text-token="label-md">Prioridad alta</span>
+        </header>
+
+        <div class="bg-light-surface dark:bg-dark-surface rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">ÚLTIMO RESULTADO</span>
+          <p id="card-last-result" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface select-text" data-design-text-token="body-md">No atendió · 11/12 · 10:42 — &#34;Volvió a sonar sin respuesta&#34;</p>
+        </div>
+
+        <!-- Botones grandes de resultado (>= 44px) -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-result="atendio" class="result-btn min-h-touch-min px-gutter-md py-gutter-md rounded-md bg-light-success-container dark:bg-dark-success-container border border-status-green text-light-on-success-container dark:text-dark-on-success-container font-label text-label-lg select-none flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Atendió</span>
+          </button>
+          <button type="button" data-result="no_atendio" class="result-btn min-h-touch-min px-gutter-md py-gutter-md rounded-md bg-light-error-container dark:bg-dark-error-container border border-status-red text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg select-none flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+            <span data-design-text-token="label-lg">No atendió</span>
+          </button>
+          <button type="button" data-result="no_disponible" class="result-btn min-h-touch-min px-gutter-md py-gutter-md rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg select-none flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">No disponible</span>
+          </button>
+          <button type="button" data-result="no_llamar" class="result-btn min-h-touch-min px-gutter-md py-gutter-md rounded-md bg-light-surface-muted dark:bg-dark-surface-muted border border-slate-muted text-light-on-surface dark:text-dark-on-surface font-label text-label-lg select-none flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
+            <span data-design-text-token="label-lg">No llamar</span>
+          </button>
+          <button type="button" data-result="pendiente" class="result-btn col-span-2 min-h-touch-min px-gutter-md py-gutter-md rounded-md bg-light-accent-container dark:bg-dark-accent-container border border-signal-orange text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-lg select-none flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hourglass_empty</span>
+            <span data-design-text-token="label-lg">Pendiente</span>
+          </button>
+        </div>
+
+        <!-- Campo de comentario -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="visit-comment" class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">COMENTARIO OPCIONAL</label>
+          <input id="visit-comment" type="text" placeholder="Ej: Pidió pasar después de las 18 hs..." class="w-full min-h-touch-min px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-slate-muted font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </div>
+      </article>
+
+      <!-- f) Listado "Orden recomendado" -->
+      <section aria-label="Orden recomendado" class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">ORDEN RECOMENDADO</span>
+        <div id="recommended-list" class="flex flex-col gap-gutter-sm">
+          <!-- Renderizado por JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Navegación inferior fija (3 secciones) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-card dark:bg-dark-surface-card border-t border-light-outline dark:border-dark-outline">
+      <div class="max-w-md mx-auto grid grid-cols-3 h-16">
+        <a href="../edificios/Edificios.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md select-none">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-md">Edificios</span>
+        </a>
+        <a href="#" class="flex flex-col items-center justify-center gap-gutter-xs text-slate-muted font-label text-label-md select-none">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span data-design-text-token="label-md">Historial</span>
+        </a>
+        <a href="#" class="flex flex-col items-center justify-center gap-gutter-xs text-slate-muted font-label text-label-md select-none">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md">Ajustes</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      // Distribución real de 3 columnas x 4 filas con irregularidades, espacios libres y timbre sin número
+      var bells = [
+        { id: 'u1', label: 'Dpto 1', floor: 'Piso 1', row: 1, col: 1, w: 1, h: 1, state: 'atendio', priority: 'baja', last: 'Atendió · 14/12 · 09:50', active: true },
+        { id: 'u2', label: 'Dpto 2', floor: 'Piso 1', row: 1, col: 2, w: 1, h: 1, state: 'atendio', priority: 'baja', last: 'Atendió · 14/12 · 10:02', active: true },
+        // Fila 1 Col 3 vacía intencionalmente (espacio libre del portero)
+        { id: 'u3', label: 'Dpto 3', floor: 'Piso 2', row: 2, col: 3, w: 1, h: 1, state: 'pendiente', priority: 'alta', last: 'No atendió · 11/12 · 10:42', active: true },
+        { id: 'u4', label: 'Dpto 4', floor: 'Piso 2', row: 2, col: 1, w: 2, h: 1, state: 'no_atendio', priority: 'alta', last: 'No atendió · 14/12 · 10:15', active: true },
+        { id: 'u5', label: '3A', floor: 'Piso 3', row: 3, col: 1, w: 1, h: 1, state: 'pendiente', priority: 'media', last: 'Pendiente en esta ronda', active: true },
+        { id: 'u6', label: '3B', floor: 'Piso 3', row: 3, col: 2, w: 1, h: 1, state: 'no_disponible', priority: 'media', last: 'No disponible · 14/12 · 10:20', active: true },
+        { id: 'u7', label: '3C', floor: 'Piso 3', row: 3, col: 3, w: 1, h: 1, state: 'no_llamar', priority: 'baja', last: 'No llamar nuevamente', active: true },
+        { id: 'u8', label: '', desc: 'Portería', floor: 'PB', row: 4, col: 1, w: 1, h: 1, state: 'pendiente', priority: 'media', last: 'Sin etiqueta · PB', active: true },
+        { id: 'u9', label: 'Local B', floor: 'PB', row: 4, col: 3, w: 1, h: 1, state: 'inactivo', priority: 'baja', last: 'Inactivo', active: false }
+      ];
+
+      var selectedId = 'u3';
+
+      function getRecommended() {
+        var orderMap = { alta: 0, media: 1, baja: 2 };
+        return bells
+          .filter(function (b) { return b.active && b.state !== 'no_llamar'; })
+          .slice()
+          .sort(function (a, b) {
+            if (a.state === 'pendiente' && b.state !== 'pendiente') return -1;
+            if (b.state === 'pendiente' && a.state !== 'pendiente') return 1;
+            var pa = orderMap[a.priority] ?? 1;
+            var pb = orderMap[b.priority] ?? 1;
+            if (pa !== pb) return pa - pb;
+            return (a.row * 10 + a.col) - (b.row * 10 + b.col);
+          });
+      }
+
+      function stateStyles(state) {
+        switch (state) {
+          case 'atendio':
+            return { bg: 'bg-light-success-container dark:bg-dark-success-container border-status-green', icon: 'check_circle', text: 'Atendió', textColor: 'text-light-on-success-container dark:text-dark-on-success-container' };
+          case 'no_atendio':
+            return { bg: 'bg-light-error-container dark:bg-dark-error-container border-status-red', icon: 'cancel', text: 'No atendió', textColor: 'text-light-on-error-container dark:text-dark-on-error-container' };
+          case 'no_disponible':
+            return { bg: 'bg-light-primary-container dark:bg-dark-primary-container border-light-primary dark:border-dark-primary', icon: 'schedule', text: 'No disp.', textColor: 'text-light-on-primary-container dark:text-dark-on-primary-container' };
+          case 'no_llamar':
+            return { bg: 'bg-light-surface-muted dark:bg-dark-surface-muted border-slate-muted', icon: 'block', text: 'No llamar', textColor: 'text-light-on-surface-muted dark:text-dark-on-surface-muted' };
+          case 'inactivo':
+            return { bg: 'bg-light-surface-muted dark:bg-dark-surface-muted border-dashed border-light-outline-strong dark:border-dark-outline-strong', icon: 'block', text: 'Inactivo', textColor: 'text-light-on-surface-muted dark:text-dark-on-surface-muted' };
+          default:
+            return { bg: 'bg-light-primary-container dark:bg-dark-primary-container border-light-outline dark:border-dark-outline', icon: 'radio_button_unchecked', text: 'Pendiente', textColor: 'text-light-on-primary-container dark:text-dark-on-primary-container' };
+        }
+      }
+
+      function priorityDot(p) {
+        if (p === 'alta') return 'bg-signal-orange';
+        if (p === 'media') return 'bg-brand-blue dark:bg-dark-primary';
+        return 'bg-slate-subtle';
+      }
+
+      function render() {
+        var rec = getRecommended();
+        var nextBell = rec[0] || bells[0];
+        var grid = document.getElementById('intercom-grid');
+        grid.innerHTML = '';
+
+        // Mapa de ocupación de grilla 4x3 para respetar huecos exactos
+        var occupied = {};
+        bells.forEach(function (b) {
+          for (var r = b.row; r < b.row + b.h; r++) {
+            for (var c = b.col; c < b.col + b.w; c++) {
+              occupied[r + '-' + c] = b;
+            }
+          }
+        });
+
+        var rendered = {};
+        for (var r = 1; r <= 4; r++) {
+          for (var c = 1; c <= 3; c++) {
+            var b = occupied[r + '-' + c];
+            if (!b) {
+              var empty = document.createElement('div');
+              empty.className = 'min-h-[68px] rounded border border-dashed border-light-outline dark:border-dark-outline opacity-40';
+              empty.setAttribute('aria-hidden', 'true');
+              grid.appendChild(empty);
+              continue;
+            }
+            if (rendered[b.id]) continue;
+            rendered[b.id] = true;
+
+            var st = stateStyles(b.state);
+            var isSelected = b.id === selectedId;
+            var isRecommended = b.id === nextBell.id;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.style.gridColumn = b.col + ' / span ' + b.w;
+            btn.style.gridRow = b.row + ' / span ' + b.h;
+
+            var ringClass = isSelected
+              ? 'border-2 border-brand-blue dark:border-dark-primary ring-2 ring-brand-blue/20'
+              : isRecommended
+                ? 'border-2 border-signal-orange'
+                : 'border ' + st.bg.split(' ').filter(function (x) { return x.indexOf('border-') === 0; }).join(' ');
+
+            btn.className = 'relative min-h-[68px] rounded p-gutter-sm flex flex-col items-start justify-between text-left select-none transition-colors duration-state-change overflow-hidden ' + st.bg + ' ' + ringClass;
+
+            var topBar = isSelected ? '<span class="absolute top-0 left-0 right-0 h-1 bg-signal-orange"></span>' : '';
+            var displayLabel = b.label || b.desc || 'Sin etiqueta';
+
+            btn.innerHTML = topBar +
+              '<div class="w-full flex items-center justify-between gap-gutter-xs">' +
+                '<span class="font-headline text-label-lg ' + st.textColor + '">' + displayLabel + '</span>' +
+                '<span class="w-2.5 h-2.5 rounded-full shrink-0 ' + priorityDot(b.priority) + '"></span>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-xs ' + st.textColor + '">' +
+                '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">' + st.icon + '</span>' +
+                '<span class="font-label text-label-md">' + st.text + '</span>' +
+              '</div>';
+
+            btn.addEventListener('click', (function (id) {
+              return function () {
+                selectedId = id;
+                render();
+              };
+            })(b.id));
+
+            grid.appendChild(btn);
+          }
+        }
+
+        // Indicador siguiente timbre
+        var nextLabel = nextBell.label || nextBell.desc || 'Sin etiqueta';
+        document.getElementById('next-bell-indicator').textContent =
+          'Siguiente timbre: ' + nextLabel + ' · Fila ' + nextBell.row + ' · Columna ' + nextBell.col;
+
+        // Tarjeta actual
+        var cur = bells.find(function (b) { return b.id === selectedId; }) || nextBell;
+        document.getElementById('card-title').textContent = cur.label || cur.desc || 'Sin etiqueta';
+        document.getElementById('card-subtitle').textContent = cur.floor + ' · Fila ' + cur.row + ' · Columna ' + cur.col;
+        document.getElementById('card-last-result').textContent = cur.last;
+        var pText = cur.priority === 'alta' ? 'Prioridad alta' : cur.priority === 'media' ? 'Prioridad media' : 'Prioridad baja';
+        document.getElementById('card-priority-badge').textContent = pText;
+
+        // Progreso
+        var activeBells = bells.filter(function (b) { return b.active; });
+        var doneCount = activeBells.filter(function (b) { return b.state !== 'pendiente'; }).length;
+        var pct = Math.round((doneCount / activeBells.length) * 100);
+        document.getElementById('round-progress-text').textContent = doneCount + ' / ' + activeBells.length + ' contactados';
+        document.getElementById('round-progress-bar').style.width = pct + '%';
+
+        // Listado orden recomendado
+        var list = document.getElementById('recommended-list');
+        list.innerHTML = '';
+        rec.forEach(function (b) {
+          var row = document.createElement('button');
+          row.type = 'button';
+          var isSel = b.id === selectedId;
+          row.className = 'w-full min-h-touch-min bg-light-surface-card dark:bg-dark-surface-card border rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left select-none transition-colors duration-state-change ' +
+            (isSel ? 'border-brand-blue dark:border-dark-primary' : 'border-light-outline dark:border-dark-outline');
+
+          var motivo = b.priority === 'alta' ? 'No atendió la última vez' : b.state === 'pendiente' ? 'Pendiente en esta ronda' : 'Ya atendió';
+          var lbl = b.label || b.desc || 'Sin etiqueta';
+          row.innerHTML =
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<span class="w-2.5 h-2.5 rounded-full shrink-0 ' + priorityDot(b.priority) + '"></span>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">' + lbl + '</span>' +
+                '<span class="font-body text-body-md text-slate-muted truncate">' + motivo + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span class="font-label text-label-md text-slate-muted tabular-nums shrink-0">F' + b.row + '·C' + b.col + '</span>';
+
+          row.addEventListener('click', (function (id) {
+            return function () {
+              selectedId = id;
+              render();
+            };
+          })(b.id));
+
+          list.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.result-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var res = btn.getAttribute('data-result');
+          var cur = bells.find(function (b) { return b.id === selectedId; });
+          if (!cur) return;
+          cur.state = res;
+          if (res === 'no_atendio') cur.priority = 'alta';
+          else if (res === 'atendio' || res === 'no_llamar') cur.priority = 'baja';
+          else cur.priority = 'media';
+
+          var comment = document.getElementById('visit-comment').value.trim();
+          var labelMap = { atendio: 'Atendió', no_atendio: 'No atendió', no_disponible: 'No disponible', no_llamar: 'No llamar', pendiente: 'Pendiente' };
+          cur.last = labelMap[res] + ' · Ahora' + (comment ? ' — "' + comment + '"' : '');
+          document.getElementById('visit-comment').value = '';
+
+          var rec = getRecommended();
+          if (rec.length > 0 && rec[0].id !== cur.id) {
+            selectedId = rec[0].id;
+          }
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

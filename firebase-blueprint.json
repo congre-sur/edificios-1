@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "Edificio": {
+      "title": "Edificio",
+      "description": "Edificio o complejo residencial con porteros y rondas de predicación.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "direccion": { "type": "string", "maxLength": 240 },
+        "direccion_normalizada": { "type": "string", "maxLength": 240 },
+        "ciudad": { "type": "string", "maxLength": 120 },
+        "estado": {
+          "type": "string",
+          "enum": ["sin_revisar", "pendiente", "en_proceso", "revisado", "tareas_pendientes"]
+        },
+        "ultima_visita": { "type": "string", "maxLength": 64 },
+        "ronda_inicio": { "type": "string", "maxLength": 64 },
+        "ronda_numero": { "type": "number" },
+        "comentarios": { "type": "string", "maxLength": 2000 },
+        "updated_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "nombre", "estado", "ronda_numero", "updated_at"]
+    },
+    "Portero": {
+      "title": "Portero",
+      "description": "Panel o tablero físico de timbres perteneciente a un edificio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "edificio_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tipo_numeracion": {
+          "type": "string",
+          "enum": ["correlativa", "piso_departamento", "planta_baja", "letras", "personalizada"]
+        },
+        "cantidad_timbres": { "type": "number" },
+        "columnas": { "type": "number" },
+        "filas": { "type": "number" },
+        "comentarios": { "type": "string", "maxLength": 2000 },
+        "orden": { "type": "number" },
+        "updated_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "edificio_id", "nombre", "tipo_numeracion", "columnas", "filas", "updated_at"]
+    },
+    "Departamento": {
+      "title": "Departamento",
+      "description": "Timbre individual con identidad UUID inmutable y posición espacial en el portero.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "edificio_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "portero_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "etiqueta": { "type": "string", "maxLength": 60 },
+        "descripcion": { "type": "string", "maxLength": 120 },
+        "piso": { "type": "string", "maxLength": 40 },
+        "letra": { "type": "string", "maxLength": 20 },
+        "notas": { "type": "string", "maxLength": 1000 },
+        "activo": { "type": "boolean" },
+        "fila": { "type": "number" },
+        "columna": { "type": "number" },
+        "ancho": { "type": "number" },
+        "alto": { "type": "number" },
+        "prioridad": { "type": "string", "enum": ["alta", "media", "baja"] },
+        "prioridad_manual": { "type": "boolean" },
+        "orden": { "type": "number" },
+        "estado": { "type": "string", "maxLength": 60 },
+        "ultimo_resultado": { "type": "string", "maxLength": 60 },
+        "fecha_ultima_visita": { "type": "string", "maxLength": 64 },
+        "comentarios": { "type": "string", "maxLength": 1000 },
+        "updated_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "uid", "edificio_id", "portero_id", "activo", "fila", "columna", "ancho", "alto", "prioridad", "prioridad_manual", "orden", "estado", "updated_at"]
+    },
+    "Visita": {
+      "title": "Visita",
+      "description": "Registro histórico inmutable de cada intento o contacto a un timbre.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "edificio_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "edificio_nombre": { "type": "string", "maxLength": 160 },
+        "edificio_direccion": { "type": "string", "maxLength": 240 },
+        "portero_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "portero_nombre": { "type": "string", "maxLength": 120 },
+        "departamento_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "timbre_uid": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "departamento_etiqueta": { "type": "string", "maxLength": 60 },
+        "resultado": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "comentario": { "type": "string", "maxLength": 1000 },
+        "fecha_hora": { "type": "string", "minLength": 10, "maxLength": 64 },
+        "fecha": { "type": "string", "maxLength": 32 },
+        "hora": { "type": "string", "maxLength": 32 },
+        "zona_horaria": { "type": "string", "maxLength": 80 },
+        "ronda_inicio": { "type": "string", "maxLength": 64 },
+        "ronda_numero": { "type": "number" },
+        "usuario": { "type": "string", "maxLength": 160 },
+        "origen": { "type": "string", "enum": ["manual", "importacion", "correccion"] },
+        "import_key": { "type": "string", "maxLength": 200 },
+        "cambios": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "edificio_id", "portero_id", "departamento_id", "timbre_uid", "resultado", "fecha_hora", "origen"]
+    },
+    "Ronda": {
+      "title": "Ronda",
+      "description": "Ciclo de seguimiento o recorrido completo por un edificio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "edificio_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "numero": { "type": "number" },
+        "inicio": { "type": "string", "maxLength": 64 },
+        "fin": { "type": "string", "maxLength": 64 },
+        "estado": { "type": "string", "enum": ["abierta", "cerrada"] },
+        "total_timbres": { "type": "number" },
+        "contactados": { "type": "number" }
+      },
+      "required": ["id", "edificio_id", "numero", "inicio", "estado", "total_timbres", "contactados"]
+    },
+    "Importacion": {
+      "title": "Importacion",
+      "description": "Auditoría de importaciones desde Excel o CSV.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "archivo": { "type": "string", "maxLength": 240 },
+        "hoja": { "type": "string", "maxLength": 120 },
+        "filas": { "type": "number" },
+        "importados": { "type": "number" },
+        "omitidos": { "type": "number" },
+        "errores": { "type": "number" },
+        "creados": { "type": "object" },
+        "detalle": { "type": "string", "maxLength": 4000 },
+        "usuario": { "type": "string", "maxLength": 160 },
+        "fecha": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "archivo", "filas", "importados", "omitidos", "errores", "fecha"]
+    },
+    "Configuracion": {
+      "title": "Configuracion",
+      "description": "Configuración general, resultados personalizados, mapa de prioridades y hash de PIN.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "nombre_app": { "type": "string", "maxLength": 120 },
+        "ciudad": { "type": "string", "maxLength": 120 },
+        "zona_horaria": { "type": "string", "maxLength": 80 },
+        "pin_hash": { "type": "string", "maxLength": 128 },
+        "resultados": { "type": "array" },
+        "prioridad_resultados": { "type": "object" },
+        "updated_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "nombre_app", "ciudad", "zona_horaria", "pin_hash", "resultados", "prioridad_resultados", "updated_at"]
+    },
+    "AuditoriaCambio": {
+      "title": "AuditoriaCambio",
+      "description": "Registro inmutable de cambios y actividad de predicación por edificio, día y hora visible solo para administradores.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actor_uid": { "type": "string", "maxLength": 128 },
+        "actor_email": { "type": "string", "maxLength": 160 },
+        "tipo_evento": {
+          "type": "string",
+          "enum": ["visita", "edificio", "portero", "departamento", "ronda", "configuracion", "importacion", "perfil"]
+        },
+        "accion": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "predicador": { "type": "string", "maxLength": 160 },
+        "edificio_id": { "type": "string", "maxLength": 128 },
+        "edificio_nombre": { "type": "string", "maxLength": 160 },
+        "edificio_direccion": { "type": "string", "maxLength": 240 },
+        "portero_nombre": { "type": "string", "maxLength": 120 },
+        "departamento_etiqueta": { "type": "string", "maxLength": 60 },
+        "resultado": { "type": "string", "maxLength": 60 },
+        "detalle": { "type": "string", "maxLength": 1000 },
+        "fecha_hora": { "type": "string", "minLength": 10, "maxLength": 64 },
+        "fecha_dia": { "type": "string", "maxLength": 32 },
+        "hora_local": { "type": "string", "maxLength": 32 },
+        "zona_horaria": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["id", "actor_uid", "tipo_evento", "accion", "fecha_hora", "fecha_dia", "hora_local"]
+    },
+    "PerfilEditor": {
+      "title": "PerfilEditor",
+      "description": "Perfil creado por un administrador para autorizar modificaciones con usuario y contraseña.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "usuario": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "password_salt": { "type": "string", "minLength": 8, "maxLength": 64 },
+        "password_hash": { "type": "string", "minLength": 32, "maxLength": 128 },
+        "activo": { "type": "boolean" },
+        "creado_por": { "type": "string", "maxLength": 160 },
+        "created_at": { "type": "string", "maxLength": 64 },
+        "updated_at": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "nombre", "usuario", "password_salt", "password_hash", "activo", "created_at", "updated_at"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/configuracion/{configId}": {
+      "schema": { "$ref": "#/entities/Configuracion" },
+      "description": "Configuración del usuario propietario."
+    },
+    "/users/{userId}/edificios/{edificioId}": {
+      "schema": { "$ref": "#/entities/Edificio" },
+      "description": "Edificios pertenecientes al usuario."
+    },
+    "/users/{userId}/porteros/{porteroId}": {
+      "schema": { "$ref": "#/entities/Portero" },
+      "description": "Porteros asociados a edificios del usuario."
+    },
+    "/users/{userId}/departamentos/{departamentoId}": {
+      "schema": { "$ref": "#/entities/Departamento" },
+      "description": "Timbres individuales con identidad UUID estable."
+    },
+    "/users/{userId}/visitas/{visitaId}": {
+      "schema": { "$ref": "#/entities/Visita" },
+      "description": "Historial inmutable de visitas registradas."
+    },
+    "/users/{userId}/rondas/{rondaId}": {
+      "schema": { "$ref": "#/entities/Ronda" },
+      "description": "Rondas de predicación por edificio."
+    },
+    "/users/{userId}/importaciones/{importacionId}": {
+      "schema": { "$ref": "#/entities/Importacion" },
+      "description": "Bitácora de importaciones Excel/CSV."
+    },
+    "/auditoria_cambios/{cambioId}": {
+      "schema": { "$ref": "#/entities/AuditoriaCambio" },
+      "description": "Base de auditoría de cambios y predicación por edificio visible solo para administradores."
+    },
+    "/perfiles_editores/{perfilId}": {
+      "schema": { "$ref": "#/entities/PerfilEditor" },
+      "description": "Perfiles con usuario y contraseña administrados únicamente por administradores."
+    }
+  }
+}

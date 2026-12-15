@@ -1,0 +1,115 @@
+# ROL Y OBJETIVO
+Actúa como un Senior Full-Stack & Frontend Engineer. Toma el diseño visual importado de Stitch para la PWA mobile-first **"Predicación en edificios"** y construye toda la aplicación interactiva y funcional en **React + TypeScript + Vite + Tailwind CSS + Supabase**.
+El diseño visual (colores, tipografía Plus Jakarta Sans, modo claro/oscuro automático, navegación inferior móvil / lateral desktop y esquinas redondeadas) YA ESTÁ DEFINIDO. Tu misión es implementar el 100% de la lógica de negocio, interactividad, persistencia offline y conexión con Supabase sin romper la estética ni la ergonomía táctil (botones >= 44px, sin rebote elástico, `select-none` en controles y `select-text` en notas/comentarios).
+---
+# 1. REGLAS ESTRICTAS DE ARQUITECTURA
+- **Cero datos de ejemplo (No Mock Data):** La aplicación debe iniciar completamente vacía. El usuario crea sus propios edificios, porteros y timbres.
+- **Sin librerías externas pesadas:** Prohibido usar librerías de mapas, geolocalización o SDKs de IA dentro de la app.
+- **Zona Horaria y Fechas:** Almacenar todas las marcas de tiempo en **UTC ISO-8601** y renderizarlas formateadas según la zona horaria configurada en `configuracion` (por defecto `America/Argentina/Salta`).
+- **Identidad Inmutable (`uid`):** Cada timbre (`departamento`) posee un `uid` interno UUID v4 que NUNCA cambia, incluso si se edita su etiqueta, número, fila, columna o tamaño. Todo el historial (`visitas`) se vincula por `departamento_id` y `timbre_uid`.
+---
+# 2. CONEXIÓN Y MODELO DE DATOS (SUPABASE + RLS)
+Conecta el cliente de Supabase (`@supabase/supabase-js`) con Autenticación por Email y Contraseña (pantallas de Login, Registro y Recuperación de contraseña). Asume Row Level Security (RLS) activado por dueño (`user_id = auth.uid()`).
+Implementa las operaciones CRUD y consultas sobre estas 7 entidades:
+1. **`edificios`**: `id`, `nombre` (req), `direccion`, `direccion_normalizada`, `ciudad`, `estado` (`sin_revisar` | `pendiente` | `en_proceso` | `revisado` | `tareas_pendientes`, default `sin_revisar`), `ultima_visita`, `ronda_inicio`, `ronda_numero` (default 0), `comentarios`.
+2. **`porteros`**: `id`, `edificio_id` (req), `nombre` (req), `tipo_numeracion` (`correlativa` | `piso_departamento` | `planta_baja` | `letras` | `personalizada`), `cantidad_timbres`, `columnas` (default 2), `filas` (default 3), `comentarios`, `orden`.
+3. **`departamentos`**: `id`, `uid` (UUID estable, req), `edificio_id`, `portero_id` (req), `etiqueta`, `descripcion`, `piso`, `letra`, `notas`, `activo` (boolean, default true), `fila` (int >= 1), `columna` (int >= 1), `ancho` (int >= 1, default 1), `alto` (int >= 1, default 1), `prioridad` (`alta` | `media` | `baja`, default `media`), `prioridad_manual` (boolean, default false), `orden` (int), `estado` (`pendiente` | `atendio` | `no_atendio` | `no_disponible` | `no_llamar` | `otro`, default `pendiente`), `ultimo_resultado`, `fecha_ultima_visita`, `comentarios`.
+4. **`visitas`** (Inmutable — nunca sobrescribir registros): `id`, `edificio_id`, `edificio_nombre`, `edificio_direccion`, `portero_id`, `portero_nombre`, `departamento_id` (req), `timbre_uid`, `departamento_etiqueta`, `resultado` (req), `comentario`, `fecha_hora` (UTC req), `fecha`, `hora`, `zona_horaria`, `ronda_inicio`, `ronda_numero`, `usuario`, `origen` (`manual` | `importacion` | `correccion`), `import_key`, `cambios`.
+5. **`rondas`**: `id`, `edificio_id`, `numero`, `inicio`, `fin`, `estado` (`abierta` | `cerrada`), `total_timbres`, `contactados`.
+6. **`importaciones`**: `id`, `archivo`, `hoja`, `filas`, `importados`, `omitidos`, `errores`, `creados` (JSON), `detalle`, `usuario`, `fecha`.
+7. **`configuracion`** (1 registro por usuario, crear con valores por defecto al registrarse): `id`, `nombre_app`, `ciudad`, `zona_horaria` (`America/Argentina/Salta`), `pin_hash` (SHA-256), `resultados` (array JSON), `prioridad_resultados` (mapa JSON).
+   - *Resultados iniciales por defecto:* `atendio` ("Atendió", verde, prioridad `baja`), `no_atendio` ("No atendió", gris, prioridad `alta`), `no_disponible` ("No disponible", azul, prioridad `media`), `no_llamar` ("No llamar nuevamente", rojo, prioridad `baja`), `pendiente` ("Pendiente", naranja, prioridad `media`), `otro` ("Otro", gris claro, prioridad `media`).
+---
+# 3. MOTOR DE PRIORIDADES Y RONDAS (LÓGICA PURA)
+Implementa un módulo `priorityEngine.ts` con estas reglas exactas:
+1. **Cálculo de Prioridad:**
+   - Si `prioridad_manual === true`, respetar siempre la prioridad fijada manualmente.
+   - Si no es manual, calcular según `ultimo_resultado`:
+     - `no_llamar` → `baja`
+     - `no_atendio` → `alta`
+     - `atendio` → `baja`
+     - Sin resultado o `estado === 'pendiente'` → `media`
+     - Cualquier resultado personalizado → consultar `configuracion.prioridad_resultados` (default `media`).
+2. **Orden Recomendado de Llamada:**
+   - Filtrar departamentos donde `activo === true` Y `estado !== 'no_llamar'` Y `ultimo_resultado !== 'no_llamar'`.
+   - Ordenar por prioridad: `alta` (1) → `media` (2) → `baja` (3).
+   - Desempatar por `orden` ascendente.
+   - Generar motivo legible para cada ítem (ej. *"No atendió la última vez"*, *"Ya atendió"*, *"Pendiente en esta ronda"*).
+3. **Reiniciar Seguimiento (Nueva Ronda):**
+   - Cerrar la ronda `abierta` actual (`estado = 'cerrada'`, `fin = now()`, guardar `contactados`).
+   - Incrementar `edificio.ronda_numero + 1` y actualizar `edificio.ronda_inicio = now()`.
+   - Crear una nueva fila en `rondas` con `estado = 'abierta'`.
+   - Para todos los departamentos del edificio:
+     - Resetear `estado = 'pendiente'` (excepto los marcados como `no_llamar` o inactivos).
+     - Recalcular `prioridad` desde su `ultimo_resultado` histórico.
+     - **Mezcla aleatoria intra-prioridad:** Agrupar los departamentos por prioridad (`alta`, `media`, `baja`), aplicar un *Fisher-Yates shuffle* **dentro de cada grupo** por separado, y reasignar `orden` secuencialmente (1..N). Así los `no_atendio` siguen yendo antes que los `atendio`, pero en un orden nuevo.
+   - NUNCA borrar registros de `visitas`.
+---
+# 4. ESPECIFICACIÓN DE PANTALLAS Y FLUJOS INTERACTIVOS
+### Pantalla 1: Edificios (`/`)
+- Buscador instantáneo por dirección/nombre y chips de filtro por `estado`.
+- Tarjetas de edificio mostrando estado, dirección, barra de progreso de la ronda actual (`contactados / total`) y fecha de última visita.
+- Banner superior si hay operaciones offline pendientes de sincronizar, con botón **"Sincronizar ahora"**.
+- Botón flotante **"Nuevo edificio"** (requiere PIN si ya hay uno configurado).
+### Pantalla 2: Detalle de Edificio (`/edificio/:id`)
+- Información del edificio, selector de estado, barra de progreso de ronda actual, lista de porteros con su progreso individual, comentarios editables con autoguardado y últimas 5 visitas.
+- Acciones protegidas por PIN: Editar edificio, Agregar portero, **Reiniciar seguimiento** (con confirmación), Eliminar edificio.
+### Pantalla 3: Portero y Generador Masivo (`/portero/:id`)
+- **Generador en bloque:** Permite seleccionar formato (`correlativa`: 1,2,3... | `piso_departamento`: 1A,1B,2A... | `planta_baja`: PB A, PB B, 1A... | `letras`: A,B,C... | `personalizada`), configurar pisos/unidades/letras y mostrar una **vista previa en tiempo real** de cuántos timbres se crearán antes de confirmar.
+- **Editor de Diseño del Portero (Componente Compartido):**
+  - Grilla CSS Grid dinámica con `portero.filas` x `portero.columnas`.
+  - Si los timbres aún no tienen posición (`fila`/`columna`), distribuirlos automáticamente en orden de izquierda a derecha y arriba a abajo.
+  - Interacción táctil: Tocar un timbre de la lista sin ubicar y tocar una casilla vacía para colocarlo (también soportar drag & drop).
+  - Al seleccionar un timbre ubicado: controles para cambiar su `ancho` (1 a N columnas) y `alto` (1 a N filas), o devolverlo a la lista.
+  - Botones para agregar/quitar filas y columnas (si se quita una fila/columna ocupada, reubicar automáticamente los timbres afectados sin perder su `uid`).
+  - Botón **Guardar Diseño** (protegido por PIN) que persiste `fila`, `columna`, `ancho`, `alto` en `departamentos` y `filas`, `columnas` en `porteros`.
+- Lista de gestión individual por timbre: editar etiqueta, descripción, piso, letra, toggle `prioridad_manual` + selector de prioridad, toggle `activo`, notas y eliminar.
+### Pantalla 4: Predicar (`/predicar/:porteroId`) — NÚCLEO DE LA APP
+Renderizar estrictamente en este orden vertical:
+1. **Encabezado:** Dirección del edificio, nombre del portero y badge `Ronda #N`.
+2. **Barra de progreso:** `contactados / total_timbres_activos`.
+3. **Portero Visual (`IntercomGrid`):**
+   - Usa exactamente el mismo componente de grilla y posiciones guardadas en el Editor.
+   - Muestra huecos vacíos reales, timbres que abarcan múltiples celdas (`grid-column: col / span ancho`, `grid-row: row / span alto`), timbres sin etiqueta (mostrando descripción o *"Sin etiqueta"*) e inactivos.
+   - **Tocar una celda:** Selecciona ese timbre por su `id` interno (nunca por etiqueta, permitiendo timbres con nombres duplicados) y lo carga en la tarjeta inferior. **NUNCA registra una visita al tocar el portero.**
+   - **Estados visuales obligatorios:**
+     - *Seleccionado:* Borde azul oscuro (`#1D3A63`) + barra superior naranja (`#F97A1F`).
+     - *Siguiente recomendado:* Borde naranja (`#F97A1F`).
+     - *Punto de prioridad* en esquina superior derecha: naranja (alta), azul (media), gris (baja).
+     - *Atendió:* fondo verde claro, borde verde, ícono tilde, texto "Atendió".
+     - *No atendió:* fondo rojo suave, borde rojo, ícono cruz, texto "No atendió".
+     - *Pendiente:* fondo azul muy claro, texto "Pendiente".
+     - *No disponible:* azul con ícono reloj.
+     - *No llamar:* gris con ícono prohibido.
+     - *Inactivo:* gris con ícono prohibido y texto "Inactivo".
+   - *Scroll contenido:* Si el portero es muy alto, scrollea dentro de su contenedor (`max-h-[42vh] overflow-auto`) y hace `scrollIntoView` automático hacia el timbre seleccionado o recomendado.
+   - Incluye leyenda compacta debajo del portero.
+4. **Indicador del Siguiente Timbre:** Texto dinámico exacto: `"Siguiente timbre: [Etiqueta] · Fila [X] · Columna [Y]"`.
+5. **Tarjeta del Departamento Actual:**
+   - Muestra etiqueta grande, piso, badge de prioridad, último resultado y fecha.
+   - Campo de comentario opcional.
+   - Botones táctiles grandes (`>= 48px`) para cada resultado activo en `configuracion.resultados`.
+   - **Al tocar un botón de resultado:** Registra UNA sola visita (con bloqueo anti doble-toque de 600ms), actualiza inmediatamente el timbre en pantalla (actualización optimista), recalcula prioridades/orden, limpia el comentario y avanza la selección/recomendación al siguiente timbre.
+6. **Listado "Orden Recomendado":** Lista vertical con todos los timbres elegibles ordenados, mostrando etiqueta, ubicación y motivo. Tocar un ítem lo selecciona en la tarjeta superior.
+### Pantalla 5: Historial (`/historial`)
+- Filtros combinables: Edificio, Portero, Etiqueta (búsqueda), Resultado y Rango de fechas.
+- Dos vistas (tabs):
+  1. **Cronológica:** Lista de intentos con fecha/hora local, edificio, portero, timbre, resultado y comentario.
+  2. **Resumen por Timbre:** Agrupado por `timbre_uid`, mostrando total de intentos, veces que atendió, veces que no atendió, último resultado y fecha.
+- Botón para exportar vista filtrada a CSV.
+### Pantalla 6: Ajustes (`/admin`)
+- Protegida por PIN numérico (4–6 dígitos, validado contra `pin_hash` SHA-256; mantener sesión de PIN desbloqueada por 15 minutos en `sessionStorage`).
+- **General:** Editar `nombre_app`, `ciudad`, `zona_horaria` y cambiar PIN.
+- **Resultados y Prioridades:** Renombrar etiquetas, cambiar colores, activar/desactivar resultados, crear resultados personalizados y asignar qué prioridad (`alta` | `media` | `baja`) otorga cada resultado.
+- **Importar y Exportar:**
+  - Exportar copia de seguridad completa en **JSON** y tablas en **CSV** (edificios, porteros, departamentos, visitas, rondas).
+  - **Importador Excel/CSV (usando `xlsx`):** Lee archivo, detecta y normaliza encabezados (`edificio`, `direccion`, `portero`, `timbre`, `resultado`, `fecha`, `hora`, `comentario`), normaliza valores de resultado, genera `import_key` determinista para evitar duplicados, pide confirmación si debe crear entidades faltantes, inserta registros y guarda auditoría en `importaciones` mostrando resumen final (leídas, importadas, omitidas, errores).
+- **Cuenta:** Cerrar sesión y eliminar cuenta/datos.
+---
+# 5. SOPORTE OFFLINE Y SINCRONIZACIÓN
+- Persistir en `IndexedDB` (vía `idb-keyval` o Zustand persist) la caché completa de `configuracion`, `edificios`, `porteros`, `departamentos` y `rondas` del usuario.
+- Crear una cola de escritura (`sync_queue` en `IndexedDB`). Cuando el usuario registra una visita o edita un comentario y no hay señal (o falla la petición a Supabase):
+  1. Guardar la operación en `sync_queue` con su timestamp UTC y UUID pregenerado.
+  2. Aplicar el cambio inmediatamente en el estado local de la app.
+  3. Mostrar badge/aviso con el contador de registros pendientes.
+  4. Al detectar el evento `window.online` o al abrir la app con conexión, procesar `sync_queue` en orden FIFO y limpiar los elementos confirmados. You can hotlink images from the html

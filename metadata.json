@@ -1,0 +1,6 @@
+{
+  "name": "Predicación en Edificios",
+  "description": "Aplicación PWA mobile-first con portero visual interactivo, motor de prioridades por rondas, historial de visitas y soporte offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,312 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified()
+        && request.auth.token.email == 'olaftincho@gmail.com';
+    }
+
+    function isOwnerOrAdmin(userId) {
+      return isOwner(userId) || isAdmin();
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function optStr(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    // Entity Validators
+    function isValidConfiguracion(data) {
+      return data.keys().hasAll(['id', 'nombre_app', 'ciudad', 'zona_horaria', 'pin_hash', 'resultados', 'prioridad_resultados', 'updated_at'])
+        && data.keys().hasOnly(['id', 'nombre_app', 'ciudad', 'zona_horaria', 'pin_hash', 'resultados', 'prioridad_resultados', 'updated_at'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 64
+        && data.nombre_app is string && data.nombre_app.size() <= 120
+        && data.ciudad is string && data.ciudad.size() <= 120
+        && data.zona_horaria is string && data.zona_horaria.size() >= 1 && data.zona_horaria.size() <= 80
+        && data.pin_hash is string && data.pin_hash.size() <= 128
+        && data.resultados is list && data.resultados.size() <= 30
+        && (data.resultados.size() == 0 || data.resultados[0] is map)
+        && data.prioridad_resultados is map && data.prioridad_resultados.size() <= 40
+        && data.updated_at is string && data.updated_at.size() <= 64;
+    }
+
+    function isValidEdificio(data) {
+      return data.keys().hasAll(['id', 'nombre', 'estado', 'ronda_numero', 'updated_at'])
+        && data.keys().hasOnly(['id', 'nombre', 'direccion', 'direccion_normalizada', 'ciudad', 'estado', 'ultima_visita', 'ronda_inicio', 'ronda_numero', 'comentarios', 'updated_at'])
+        && isValidId(data.id)
+        && data.nombre is string && data.nombre.size() >= 1 && data.nombre.size() <= 160
+        && optStr(data, 'direccion', 240)
+        && optStr(data, 'direccion_normalizada', 240)
+        && optStr(data, 'ciudad', 120)
+        && data.estado in ['sin_revisar', 'pendiente', 'en_proceso', 'revisado', 'tareas_pendientes']
+        && optStr(data, 'ultima_visita', 64)
+        && optStr(data, 'ronda_inicio', 64)
+        && data.ronda_numero is number && data.ronda_numero >= 0
+        && optStr(data, 'comentarios', 2000)
+        && data.updated_at is string && data.updated_at.size() <= 64;
+    }
+
+    function isValidPortero(data) {
+      return data.keys().hasAll(['id', 'edificio_id', 'nombre', 'tipo_numeracion', 'columnas', 'filas', 'updated_at'])
+        && data.keys().hasOnly(['id', 'edificio_id', 'nombre', 'tipo_numeracion', 'cantidad_timbres', 'columnas', 'filas', 'comentarios', 'orden', 'updated_at'])
+        && isValidId(data.id)
+        && isValidId(data.edificio_id)
+        && data.nombre is string && data.nombre.size() >= 1 && data.nombre.size() <= 120
+        && data.tipo_numeracion in ['correlativa', 'piso_departamento', 'planta_baja', 'letras', 'personalizada']
+        && (!('cantidad_timbres' in data) || (data.cantidad_timbres is number && data.cantidad_timbres >= 0))
+        && data.columnas is number && data.columnas >= 1 && data.columnas <= 24
+        && data.filas is number && data.filas >= 1 && data.filas <= 60
+        && optStr(data, 'comentarios', 2000)
+        && (!('orden' in data) || data.orden is number)
+        && data.updated_at is string && data.updated_at.size() <= 64;
+    }
+
+    function isValidDepartamento(data) {
+      return data.keys().hasAll(['id', 'uid', 'edificio_id', 'portero_id', 'activo', 'fila', 'columna', 'ancho', 'alto', 'prioridad', 'prioridad_manual', 'orden', 'estado', 'updated_at'])
+        && data.keys().hasOnly(['id', 'uid', 'edificio_id', 'portero_id', 'etiqueta', 'descripcion', 'piso', 'letra', 'notas', 'activo', 'fila', 'columna', 'ancho', 'alto', 'prioridad', 'prioridad_manual', 'orden', 'estado', 'ultimo_resultado', 'fecha_ultima_visita', 'comentarios', 'updated_at'])
+        && isValidId(data.id)
+        && data.uid is string && data.uid.size() >= 8 && data.uid.size() <= 128
+        && isValidId(data.edificio_id)
+        && isValidId(data.portero_id)
+        && optStr(data, 'etiqueta', 60)
+        && optStr(data, 'descripcion', 120)
+        && optStr(data, 'piso', 40)
+        && optStr(data, 'letra', 20)
+        && optStr(data, 'notas', 1000)
+        && data.activo is bool
+        && data.fila is number && data.fila >= 1 && data.fila <= 60
+        && data.columna is number && data.columna >= 1 && data.columna <= 24
+        && data.ancho is number && data.ancho >= 1 && data.ancho <= 24
+        && data.alto is number && data.alto >= 1 && data.alto <= 60
+        && data.prioridad in ['alta', 'media', 'baja']
+        && data.prioridad_manual is bool
+        && data.orden is number
+        && data.estado is string && data.estado.size() >= 1 && data.estado.size() <= 60
+        && optStr(data, 'ultimo_resultado', 60)
+        && optStr(data, 'fecha_ultima_visita', 64)
+        && optStr(data, 'comentarios', 1000)
+        && data.updated_at is string && data.updated_at.size() <= 64;
+    }
+
+    function isValidVisita(data) {
+      return data.keys().hasAll(['id', 'edificio_id', 'portero_id', 'departamento_id', 'timbre_uid', 'resultado', 'fecha_hora', 'origen'])
+        && data.keys().hasOnly(['id', 'edificio_id', 'edificio_nombre', 'edificio_direccion', 'portero_id', 'portero_nombre', 'departamento_id', 'timbre_uid', 'departamento_etiqueta', 'resultado', 'comentario', 'fecha_hora', 'fecha', 'hora', 'zona_horaria', 'ronda_inicio', 'ronda_numero', 'usuario', 'origen', 'import_key', 'cambios'])
+        && isValidId(data.id)
+        && isValidId(data.edificio_id)
+        && optStr(data, 'edificio_nombre', 160)
+        && optStr(data, 'edificio_direccion', 240)
+        && isValidId(data.portero_id)
+        && optStr(data, 'portero_nombre', 120)
+        && isValidId(data.departamento_id)
+        && data.timbre_uid is string && data.timbre_uid.size() >= 8 && data.timbre_uid.size() <= 128
+        && optStr(data, 'departamento_etiqueta', 60)
+        && data.resultado is string && data.resultado.size() >= 1 && data.resultado.size() <= 60
+        && optStr(data, 'comentario', 1000)
+        && data.fecha_hora is string && data.fecha_hora.size() >= 10 && data.fecha_hora.size() <= 64
+        && optStr(data, 'fecha', 32)
+        && optStr(data, 'hora', 32)
+        && optStr(data, 'zona_horaria', 80)
+        && optStr(data, 'ronda_inicio', 64)
+        && (!('ronda_numero' in data) || data.ronda_numero is number)
+        && optStr(data, 'usuario', 160)
+        && data.origen in ['manual', 'importacion', 'correccion']
+        && optStr(data, 'import_key', 200)
+        && optStr(data, 'cambios', 500);
+    }
+
+    function isValidRonda(data) {
+      return data.keys().hasAll(['id', 'edificio_id', 'numero', 'inicio', 'estado', 'total_timbres', 'contactados'])
+        && data.keys().hasOnly(['id', 'edificio_id', 'numero', 'inicio', 'fin', 'estado', 'total_timbres', 'contactados'])
+        && isValidId(data.id)
+        && isValidId(data.edificio_id)
+        && data.numero is number && data.numero >= 0
+        && data.inicio is string && data.inicio.size() <= 64
+        && optStr(data, 'fin', 64)
+        && data.estado in ['abierta', 'cerrada']
+        && data.total_timbres is number && data.total_timbres >= 0
+        && data.contactados is number && data.contactados >= 0;
+    }
+
+    function isValidImportacion(data) {
+      return data.keys().hasAll(['id', 'archivo', 'filas', 'importados', 'omitidos', 'errores', 'fecha'])
+        && data.keys().hasOnly(['id', 'archivo', 'hoja', 'filas', 'importados', 'omitidos', 'errores', 'creados', 'detalle', 'usuario', 'fecha'])
+        && isValidId(data.id)
+        && data.archivo is string && data.archivo.size() <= 240
+        && optStr(data, 'hoja', 120)
+        && data.filas is number && data.filas >= 0
+        && data.importados is number && data.importados >= 0
+        && data.omitidos is number && data.omitidos >= 0
+        && data.errores is number && data.errores >= 0
+        && (!('creados' in data) || (data.creados is map && data.creados.size() <= 20))
+        && optStr(data, 'detalle', 4000)
+        && optStr(data, 'usuario', 160)
+        && data.fecha is string && data.fecha.size() <= 64;
+    }
+
+    // User Workspace Collections
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwnerOrAdmin(userId);
+      allow list: if false;
+      allow create, update, delete: if false;
+
+      match /configuracion/{configId} {
+        allow get: if isValidId(userId) && isValidId(configId) && isOwnerOrAdmin(userId);
+        allow list: if isOwnerOrAdmin(userId);
+        allow create: if isValidId(userId) && isValidId(configId) && isOwnerOrAdmin(userId) && isValidConfiguracion(incoming()) && incoming().id == configId;
+        allow update: if isValidId(userId) && isValidId(configId) && isOwnerOrAdmin(userId) && isValidConfiguracion(incoming())
+          && incoming().id == existing().id
+          && incoming().diff(existing()).affectedKeys().hasOnly(['nombre_app', 'ciudad', 'zona_horaria', 'pin_hash', 'resultados', 'prioridad_resultados', 'updated_at']);
+        allow delete: if isValidId(userId) && isValidId(configId) && isOwnerOrAdmin(userId);
+      }
+
+      match /edificios/{edificioId} {
+        allow get: if isValidId(userId) && isValidId(edificioId) && isOwnerOrAdmin(userId);
+        allow list: if isOwnerOrAdmin(userId);
+        allow create: if isValidId(userId) && isValidId(edificioId) && isOwnerOrAdmin(userId) && isValidEdificio(incoming()) && incoming().id == edificioId;
+        allow update: if isValidId(userId) && isValidId(edificioId) && isOwnerOrAdmin(userId) && isValidEdificio(incoming())
+          && incoming().id == existing().id
+          && incoming().diff(existing()).affectedKeys().hasOnly(['nombre', 'direccion', 'direccion_normalizada', 'ciudad', 'estado', 'ultima_visita', 'ronda_inicio', 'ronda_numero', 'comentarios', 'updated_at']);
+        allow delete: if isValidId(userId) && isValidId(edificioId) && isOwnerOrAdmin(userId);
+      }
+
+      match /porteros/{porteroId} {
+        allow get: if isValidId(userId) && isValidId(porteroId) && isOwnerOrAdmin(userId);
+        allow list: if isOwnerOrAdmin(userId);
+        allow create: if isValidId(userId) && isValidId(porteroId) && isOwnerOrAdmin(userId) && isValidPortero(incoming()) && incoming().id == porteroId;
+        allow update: if isValidId(userId) && isValidId(porteroId) && isOwnerOrAdmin(userId) && isValidPortero(incoming())
+          && incoming().id == existing().id
+          && incoming().edificio_id == existing().edificio_id
+          && incoming().diff(existing()).affectedKeys().hasOnly(['nombre', 'tipo_numeracion', 'cantidad_timbres', 'columnas', 'filas', 'comentarios', 'orden', 'updated_at']);
+        allow delete: if isValidId(userId) && isValidId(porteroId) && isOwnerOrAdmin(userId);
+      }
+
+      match /departamentos/{departamentoId} {
+        allow get: if isValidId(userId) && isValidId(departamentoId) && isOwnerOrAdmin(userId);
+        allow list: if isOwnerOrAdmin(userId);
+        allow create: if isValidId(userId) && isValidId(departamentoId) && isOwnerOrAdmin(userId) && isValidDepartamento(incoming()) && incoming().id == departamentoId;
+        allow update: if isValidId(userId) && isValidId(departamentoId) && isOwnerOrAdmin(userId) && isValidDepartamento(incoming())
+          && incoming().id == existing().id
+          && incoming().uid == existing().uid
+          && incoming().edificio_id == existing().edificio_id
+          && incoming().portero_id == existing().portero_id
+          && incoming().diff(existing()).affectedKeys().hasOnly(['etiqueta', 'descripcion', 'piso', 'letra', 'notas', 'activo', 'fila', 'columna', 'ancho', 'alto', 'prioridad', 'prioridad_manual', 'orden', 'estado', 'ultimo_resultado', 'fecha_ultima_visita', 'comentarios', 'updated_at']);
+        allow delete: if isValidId(userId) && isValidId(departamentoId) && isOwnerOrAdmin(userId);
+      }
+
+      match /visitas/{visitaId} {
+        allow get: if isValidId(userId) && isValidId(visitaId) && isOwnerOrAdmin(userId);
+        allow list: if isOwnerOrAdmin(userId);
+        allow create: if isValidId(userId) && isValidId(visitaId) && isOwnerOrAdmin(userId) && isValidVisita(incoming()) && incoming().id == visitaId;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(visitaId) && isOwnerOrAdmin(userId);
+      }
+
+      match /rondas/{rondaId} {
+        allow get: if isValidId(userId) && isValidId(rondaId) && isOwnerOrAdmin(userId);
+        allow list: if isOwnerOrAdmin(userId);
+        allow create: if isValidId(userId) && isValidId(rondaId) && isOwnerOrAdmin(userId) && isValidRonda(incoming()) && incoming().id == rondaId;
+        allow update: if isValidId(userId) && isValidId(rondaId) && isOwnerOrAdmin(userId) && isValidRonda(incoming())
+          && incoming().id == existing().id
+          && incoming().edificio_id == existing().edificio_id
+          && incoming().diff(existing()).affectedKeys().hasOnly(['fin', 'estado', 'total_timbres', 'contactados']);
+        allow delete: if isValidId(userId) && isValidId(rondaId) && isOwnerOrAdmin(userId);
+      }
+
+      match /importaciones/{importacionId} {
+        allow get: if isValidId(userId) && isValidId(importacionId) && isOwnerOrAdmin(userId);
+        allow list: if isOwnerOrAdmin(userId);
+        allow create: if isValidId(userId) && isValidId(importacionId) && isOwnerOrAdmin(userId) && isValidImportacion(incoming()) && incoming().id == importacionId;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(importacionId) && isOwnerOrAdmin(userId);
+      }
+    }
+
+    function isValidAuditoriaCambio(data) {
+      return data.keys().hasAll(['id', 'actor_uid', 'tipo_evento', 'accion', 'fecha_hora', 'fecha_dia', 'hora_local'])
+        && data.keys().hasOnly(['id', 'actor_uid', 'actor_email', 'tipo_evento', 'accion', 'predicador', 'edificio_id', 'edificio_nombre', 'edificio_direccion', 'portero_nombre', 'departamento_etiqueta', 'resultado', 'detalle', 'fecha_hora', 'fecha_dia', 'hora_local', 'zona_horaria'])
+        && isValidId(data.id)
+        && data.actor_uid is string && data.actor_uid.size() >= 1 && data.actor_uid.size() <= 128
+        && optStr(data, 'actor_email', 160)
+        && data.tipo_evento in ['visita', 'edificio', 'portero', 'departamento', 'ronda', 'configuracion', 'importacion', 'perfil']
+        && data.accion is string && data.accion.size() >= 1 && data.accion.size() <= 120
+        && optStr(data, 'predicador', 160)
+        && optStr(data, 'edificio_id', 128)
+        && optStr(data, 'edificio_nombre', 160)
+        && optStr(data, 'edificio_direccion', 240)
+        && optStr(data, 'portero_nombre', 120)
+        && optStr(data, 'departamento_etiqueta', 60)
+        && optStr(data, 'resultado', 60)
+        && optStr(data, 'detalle', 1000)
+        && data.fecha_hora is string && data.fecha_hora.size() >= 10 && data.fecha_hora.size() <= 64
+        && data.fecha_dia is string && data.fecha_dia.size() <= 32
+        && data.hora_local is string && data.hora_local.size() <= 32
+        && optStr(data, 'zona_horaria', 80);
+    }
+
+    function isValidPerfilEditor(data) {
+      return data.keys().hasAll(['id', 'nombre', 'usuario', 'password_salt', 'password_hash', 'activo', 'created_at', 'updated_at'])
+        && data.keys().hasOnly(['id', 'nombre', 'usuario', 'password_salt', 'password_hash', 'activo', 'creado_por', 'created_at', 'updated_at'])
+        && isValidId(data.id)
+        && data.nombre is string && data.nombre.size() >= 1 && data.nombre.size() <= 120
+        && data.usuario is string && data.usuario.size() >= 2 && data.usuario.size() <= 60
+        && data.password_salt is string && data.password_salt.size() >= 8 && data.password_salt.size() <= 64
+        && data.password_hash is string && data.password_hash.size() >= 32 && data.password_hash.size() <= 128
+        && data.activo is bool
+        && optStr(data, 'creado_por', 160)
+        && data.created_at is string && data.created_at.size() <= 64
+        && data.updated_at is string && data.updated_at.size() <= 64;
+    }
+
+    // Admin-only Audit & Preaching Log Collection
+    match /auditoria_cambios/{cambioId} {
+      allow get: if isValidId(cambioId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(cambioId) && isVerified() && isValidAuditoriaCambio(incoming()) && incoming().id == cambioId && (isAdmin() || incoming().actor_uid == request.auth.uid);
+      allow update: if false;
+      allow delete: if isValidId(cambioId) && isAdmin();
+    }
+
+    // Admin-managed Editor Profiles (usuario + password hash)
+    match /perfiles_editores/{perfilId} {
+      allow get: if isValidId(perfilId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(perfilId) && isAdmin() && isValidPerfilEditor(incoming()) && incoming().id == perfilId;
+      allow update: if isValidId(perfilId) && isAdmin() && isValidPerfilEditor(incoming())
+        && incoming().id == existing().id
+        && incoming().created_at == existing().created_at
+        && incoming().diff(existing()).affectedKeys().hasOnly(['nombre', 'usuario', 'password_salt', 'password_hash', 'activo', 'updated_at']);
+      allow delete: if isValidId(perfilId) && isAdmin();
+    }
+  }
+}

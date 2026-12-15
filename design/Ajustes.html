@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ajustes — Predicación en Edificios</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bc192cae1892283e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1D3A63',
+        'signal-orange': '#F97A1F',
+        'status-green': '#059669',
+        'status-red': '#dc2626',
+        'slate-muted': '#64748b',
+        'slate-subtle': '#94a3b8',
+        'light-primary': '#1D3A63',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF0FF',
+        'light-on-primary-container': '#001B3C',
+        'light-accent': '#C25800',
+        'light-on-accent': '#060606',
+        'light-accent-container': '#FFEDE5',
+        'light-on-accent-container': '#532200',
+        'light-success': '#006C4A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#F4FFF6',
+        'light-on-success-container': '#003825',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEA',
+        'light-on-error-container': '#690005',
+        'light-surface': '#F8FAFC',
+        'light-on-surface': '#0B1C30',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#0B1C30',
+        'light-surface-muted': '#EEF0FA',
+        'light-on-surface-muted': '#43474E',
+        'light-outline': '#CBD5E1',
+        'light-outline-strong': '#94A3B8',
+        'dark-primary': '#ACC7F9',
+        'dark-on-primary': '#001B3C',
+        'dark-primary-container': '#113059',
+        'dark-on-primary-container': '#ECF0FF',
+        'dark-accent': '#FF8D45',
+        'dark-on-accent': '#331200',
+        'dark-accent-container': '#532200',
+        'dark-on-accent-container': '#FFDBC9',
+        'dark-success': '#49BF8F',
+        'dark-on-success': '#002114',
+        'dark-success-container': '#003825',
+        'dark-on-success-container': '#BEFFDC',
+        'dark-error': '#FF897E',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#690005',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#0B1524',
+        'dark-on-surface': '#EEF0FA',
+        'dark-surface-card': '#132136',
+        'dark-on-surface-card': '#EEF0FA',
+        'dark-surface-muted': '#1D2E47',
+        'dark-on-surface-muted': '#9CACC5',
+        'dark-outline': '#2B405E',
+        'dark-outline-strong': '#505F76',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+        'touch-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'section-label': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>
+    (function () {
+      try {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mq.matches) document.documentElement.classList.add('dark');
+        mq.addEventListener('change', function (e) {
+          document.documentElement.classList.toggle('dark', e.matches);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { overscroll-behavior-y: none; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col relative pb-24">
+
+    <!-- Encabezado -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">ADMINISTRACIÓN Y SISTEMA</span>
+        <h1 class="font-display text-display-md-mobile text-light-on-surface dark:text-dark-on-surface select-none" data-design-text-token="display-md-mobile">Ajustes</h1>
+      </div>
+      <div class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center gap-gutter-xs select-none">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">PIN activo</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin flex flex-col gap-gutter-xl">
+
+      <!-- Acceso de Administrador -->
+      <section aria-label="Acceso de administrador" class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">ACCESO DE ADMINISTRADOR</span>
+        <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">admin_panel_settings</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface select-none" data-design-text-token="headline-md">Modo libre sin registro</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted select-text" data-design-text-token="body-md">
+                Para predicar o consultar el historial no hace falta iniciar sesión ni dejar datos personales. Solo quienes crean o modifican edificios deben loguearse.
+              </p>
+            </div>
+          </div>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch-min w-full px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg select-none inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Iniciar sesión como administrador</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Permisos y Configuración General -->
+      
+
+      <!-- Editor de resultados y prioridades -->
+      <section aria-label="Resultados y prioridades" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-section-label uppercase text-slate-muted select-none" data-design-text-token="section-label">RESULTADOS Y PRIORIDAD</span>
+          <span class="font-label text-label-md text-slate-muted select-none" data-design-text-token="label-md">Requiere PIN</span>
+        </div>
+        <article class="bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded-lg divide-y divide-light-outline dark:divide-dark-outline shadow-sm">
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md min-h-touch-min">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-status-green shrink-0"></span>
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface select-none" data-design-text-token="label-lg">Atendió</span>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md select-none" data-design-text-token="label-md">Prioridad baja</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md min-h-touch-min">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-slate-muted shrink-0"></span>
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface select-none" data-design-text-token="label-lg">No atendió</span>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-accent-container dark:bg-dark-accent-container text-light-on-accent-container dark:text-dark-on-accent-container font-label text-label-md select-none" data-design-text-token="label-md">Prioridad alta</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md min-h-touch-min">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-brand-blue dark:bg-dark-primary shrink-0"></span>
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface select-none" data-design-text-token="label-lg">No disponible</span>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md select-none" data-design-text-token="label-md">Prioridad media</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md min-h-touch-min">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-status-red shrink-0"></span>
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface select-none" data-design-text-token="label-lg">No llamar nuevamente</span>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-muted dark:bg-dark-surface-muted text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-md select-none" data-design-text-token="label-md">Excluido</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Datos, importación y seguridad -->
+      
+
+    </main>
+
+    <!-- Navegación inferior fija (3 secciones) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-card dark:bg-dark-surface-card border-t border-light-outline dark:border-dark-outline">
+      <div class="max-w-md mx-auto grid grid-cols-3 h-16">
+        <a href="../edificios/Edificios.html" class="flex flex-col items-center justify-center gap-gutter-xs text-slate-muted font-label text-label-md select-none hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-md">Edificios</span>
+        </a>
+        <a href="#" class="flex flex-col items-center justify-center gap-gutter-xs text-slate-muted font-label text-label-md select-none hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span data-design-text-token="label-md">Historial</span>
+        </a>
+        <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md select-none">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md">Ajustes</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

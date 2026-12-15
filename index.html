@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Predicación en Edificios</title>
+    <meta name="description" content="Aplicación PWA mobile-first con portero visual interactivo, motor de prioridades por rondas, historial de visitas y soporte offline." />
+    <meta property="og:title" content="Predicación en Edificios" />
+    <meta property="og:description" content="Aplicación PWA mobile-first con portero visual interactivo, motor de prioridades por rondas, historial de visitas y soporte offline." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1D3A63" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pe_theme');
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (saved === 'dark' || (!saved && mq.matches)) {
+            document.documentElement.classList.add('dark');
+          }
+          mq.addEventListener('change', function (e) {
+            if (!localStorage.getItem('pe_theme')) {
+              document.documentElement.classList.toggle('dark', e.matches);
+            }
+          });
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  </head>
+  <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
